@@ -11,6 +11,8 @@ HANDOFF.md
 dev.sh
 
 # Local tool settings
+CLAUDE.md
+CLAUDE.local.md
 .claude/
 
 # Local development only: Compose loads this automatically for anyone who has it

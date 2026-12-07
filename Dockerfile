@@ -4,8 +4,8 @@
 # libraries it was built against. When a patched build is published, Dependabot opens a pull request
 # to move the pin. The -trixie tag matters: the library package names below are Debian trixie's.
 FROM python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS build
-ARG LGOG_TAG=v3.20
-ARG LGOG_COMMIT=00baf5b5c79799ff11f454b81fc46b126c343f22
+ARG LGOG_TAG=v3.21
+ARG LGOG_COMMIT=c74dcd343d25fec18c1818f8c06e796ab9cd0f95
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential ca-certificates cmake git ninja-build pkg-config \

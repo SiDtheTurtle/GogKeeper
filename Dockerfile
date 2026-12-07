@@ -3,7 +3,7 @@
 # Both stages use the same base image, pinned to an exact build, so lgogdownloader runs with the
 # libraries it was built against. When a patched build is published, Dependabot opens a pull request
 # to move the pin. The -trixie tag matters: the library package names below are Debian trixie's.
-FROM python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS build
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 ARG LGOG_TAG=v3.20
 ARG LGOG_COMMIT=00baf5b5c79799ff11f454b81fc46b126c343f22
 
@@ -20,7 +20,7 @@ RUN git clone --branch "$LGOG_TAG" --depth 1 https://github.com/Sude-/lgogdownlo
  && ninja -C /src/build lgogdownloader
 
 
-FROM python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates libboost-date-time1.83.0 libboost-filesystem1.83.0 \
